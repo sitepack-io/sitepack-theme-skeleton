@@ -1883,3 +1883,140 @@ textarea {
     }
 }
 
+/* =========================
+   Home Page Template
+   ========================= */
+/* `main >` because the platform resets the vertical padding of `main > .container-element`. */
+main > .home-hero {
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+}
+
+.home-hero__content,
+.home-hero__image {
+    flex: 1;
+    min-width: 0;
+}
+
+.home-hero__title {
+    font-size: 2.5rem;
+    line-height: 1.2;
+    margin: 0 0 1rem;
+}
+
+.home-hero__text,
+.home-section__text {
+    color: var(--muted-text-color);
+    margin: 0 0 1.5rem;
+}
+
+.home-hero .btn-primary,
+.home-closing .btn-primary {
+    display: inline-block;
+    width: auto;
+}
+
+.home-hero__image img {
+    width: 100%;
+    height: auto;
+    border-radius: var(--border-radius);
+}
+
+main > .home-section {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+.home-section__title {
+    margin: 0 0 1.5rem;
+}
+
+.home-section .product-grid {
+    margin: 0 0 1rem;
+    padding: 0;
+}
+
+.home-usps,
+.home-posts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.home-usp,
+.home-post {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.home-usp__icon svg {
+    width: 24px;
+    height: 24px;
+    fill: var(--main-color);
+}
+
+.home-usp__text,
+.home-post__date,
+.home-post__excerpt,
+.home-event__location {
+    color: var(--muted-text-color);
+}
+
+.home-post,
+.home-post:hover {
+    color: var(--text-color);
+    text-decoration: none;
+}
+
+.home-post:hover strong {
+    text-decoration: underline;
+}
+
+.home-post img {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--border-radius);
+}
+
+.home-events {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.home-event {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.home-closing {
+    padding: 2.5rem;
+    border-radius: var(--border-radius);
+    background-color: var(--surface-color);
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    main > .home-hero {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2rem;
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+
+    .home-hero__title {
+        font-size: 2rem;
+    }
+}

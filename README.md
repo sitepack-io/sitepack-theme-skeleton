@@ -150,6 +150,10 @@ that nothing reads.
 
 SitePack themes can define custom templates in `theme.json`. These templates allow you to create unique layouts for specific pages with manageable fields in the SitePack admin.
 
+### Home Page (`index`)
+
+The `index` template is the home page. SitePack puts the home page of a new site on it and fills its fields; on an existing site, choose it under **Pages > Home > Template**. The hero, introduction and closing call-to-action come from the fields. The USPs, categories, products, events, blog posts and newsletter form come from the site itself. Each `show-*` field switches a section on or off, and a section without content stays hidden.
+
 ### Landing Page (`landing-page`)
 
 The `landing-page` template is an example of a custom template. It includes the following fields:

@@ -274,7 +274,12 @@ values. To style with a merchant value, always go through the CSS variable.
 ]
 ```
 
-`key` must match `templates/{key}.twig`. Field types: `text`, `textarea`, `image`, `list`.
+`key` must match `templates/{key}.twig`. Field types used here: `text`, `textarea`, `image`, `list`,
+`boolean` and `options`.
+
+The template with key `index` is the home page. Keep it: SitePack fills its fields for a new
+site, from the field labels, so a label says what belongs in the field. A section is shown
+when its `show-*` field is on and it has content. Never put `|default` on a `show-*` field.
 Read the values with bracket notation and always guard them:
 
 ```twig
@@ -331,7 +336,7 @@ tag, page-aware on translated sites. Do not derive it from `site.locale`, which 
 
 | Template | Variables |
 | :--- | :--- |
-| `index.twig` | `collections.frontpage.products` |
+| `index.twig` | the home page, a custom template: field values via `page['field-key']`, live data via `sitepack_products()`, `sitepack_categories()`, `sitepack_events()`, `sitepack_blogs()`, `sitepack_usps()` |
 | `product.twig` | `product` (`.name`, `.priceCents`, `.images`, `.description`, `.variants`, …) |
 | `category.twig` | `category`, `products`, `sub_categories`, `quick_filters`, `total_products`, `total_pages`, `current_page` |
 | `products.twig` | `products`, `sub_categories` |
