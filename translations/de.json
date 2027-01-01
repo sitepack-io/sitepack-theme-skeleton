@@ -1,0 +1,79 @@
+{
+  "general": {
+    "search": "Suchen...",
+    "cart": "Warenkorb",
+    "welcome": "Willkommen bei %site_name%",
+    "no_products": "In dieser Kategorie wurden keine Produkte gefunden.",
+    "no_posts": "In diesem Blog wurden keine Beiträge gefunden.",
+    "read_more": "Weiterlesen",
+    "published_on": "Veröffentlicht am %date%",
+    "by": "von %author%",
+    "back_to": "Zurück zu %title%",
+    "all_products": "Alle Produkte"
+  },
+  "product": {
+    "add_to_cart": "In den Warenkorb",
+    "quantity": "Menge",
+    "out_of_stock": "Nicht auf Lager",
+    "price_from": "Ab %price%",
+    "sku": "Artikelnummer",
+    "category": "Kategorie",
+    "download_pdf": "PDF herunterladen",
+    "description": "Beschreibung",
+    "specifications": "Technische Daten",
+    "downloads": "Downloads",
+    "cross_sells": "Andere kauften auch",
+    "related_products": "Ähnliche Produkte"
+  },
+  "cart": {
+    "title": "Warenkorb",
+    "product": "Produkt",
+    "price": "Preis",
+    "quantity": "Menge",
+    "total": "Gesamt",
+    "remove": "Entfernen",
+    "subtotal": "Zwischensumme: %price%",
+    "update": "Warenkorb aktualisieren",
+    "checkout": "Zur Kasse",
+    "empty": "Dein Warenkorb ist derzeit leer.",
+    "continue_shopping": "Weiter einkaufen"
+  },
+  "sitemap": {
+    "title": "Sitemap",
+    "pages": "Seiten",
+    "blogs": "Blogs",
+    "categories": "Kategorien",
+    "products": "Produkte"
+  },
+  "category": {
+    "filters_title": "Filter",
+    "show_filters": "Filter anzeigen",
+    "hide_filters": "Filter ausblenden",
+    "products_count": "%count% Produkte",
+    "clear_filters": "Filter zurücksetzen",
+    "sort": "Sortieren nach",
+    "sort_popularity": "Beliebtheit",
+    "sort_price_asc": "Preis: niedrig bis hoch",
+    "sort_price_desc": "Preis: hoch bis niedrig",
+    "pagination": "Seitennavigation",
+    "previous": "Zurück",
+    "next": "Weiter"
+  },
+  "error": {
+    "404_title": "Seite nicht gefunden (404)",
+    "404_message": "Sorry, die Seite, die du suchst, existiert nicht.",
+    "return_home": "Zurück zur Startseite"
+  },
+  "search": {
+    "title": "Suche",
+    "results_for": "Suchergebnisse für \"%keywords%\"",
+    "no_results": "Keine Ergebnisse für \"%keywords%\" gefunden",
+    "try_again": "Bitte versuche es mit einem anderen Suchbegriff."
+  },
+  "home": {
+    "categories_title": "Nach Kategorie einkaufen",
+    "products_title": "Ausgewählte Produkte",
+    "events_title": "Kommende Veranstaltungen",
+    "blog_title": "Neuigkeiten"
+  }
+}

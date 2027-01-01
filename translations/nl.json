@@ -3,13 +3,13 @@
     "search": "Zoeken...",
     "cart": "Winkelwagen",
     "welcome": "Welkom bij %site_name%",
-    "skeleton_message": "Dit is je nieuwe SitePack theme skeleton.",
     "no_products": "Geen producten gevonden in deze categorie.",
     "no_posts": "Geen berichten gevonden in dit blog.",
     "read_more": "Lees meer",
     "published_on": "Gepubliceerd op %date%",
     "by": "door %author%",
-    "back_to": "Terug naar %title%"
+    "back_to": "Terug naar %title%",
+    "all_products": "Alle producten"
   },
   "product": {
     "add_to_cart": "In winkelwagen",
@@ -69,5 +69,11 @@
     "results_for": "Zoekresultaten voor \"%keywords%\"",
     "no_results": "Geen resultaten gevonden voor \"%keywords%\"",
     "try_again": "Probeer een andere zoekterm."
+  },
+  "home": {
+    "categories_title": "Winkel per categorie",
+    "products_title": "Uitgelichte producten",
+    "events_title": "Aankomende events",
+    "blog_title": "Laatste nieuws"
   }
 }

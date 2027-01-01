@@ -177,6 +177,151 @@
   ],
   "templates": [
     {
+      "key": "index",
+      "name": "Home page",
+      "fields": [
+        {
+          "key": "hero-title",
+          "type": "text",
+          "label": "Hero: main headline (defaults to a welcome text with the site name)"
+        },
+        {
+          "key": "hero-text",
+          "type": "textarea",
+          "label": "Hero: supporting text below the headline"
+        },
+        {
+          "key": "hero-image",
+          "type": "image",
+          "label": "Hero: image next to the text"
+        },
+        {
+          "key": "hero-cta-label",
+          "type": "text",
+          "label": "Hero: call-to-action button text"
+        },
+        {
+          "key": "hero-cta-url",
+          "type": "text",
+          "label": "Hero: call-to-action button URL (page, product or category)"
+        },
+        {
+          "key": "show-usps",
+          "type": "boolean",
+          "label": "Show the USPs of the site (Settings > USPs)",
+          "default": true
+        },
+        {
+          "key": "show-intro",
+          "type": "boolean",
+          "label": "Show the introduction",
+          "default": true
+        },
+        {
+          "key": "intro-title",
+          "type": "text",
+          "label": "Introduction: title"
+        },
+        {
+          "key": "intro-text",
+          "type": "textarea",
+          "label": "Introduction: short text about the business"
+        },
+        {
+          "key": "show-categories",
+          "type": "boolean",
+          "label": "Show the main shop categories",
+          "default": true
+        },
+        {
+          "key": "categories-title",
+          "type": "text",
+          "label": "Categories: section heading"
+        },
+        {
+          "key": "show-products",
+          "type": "boolean",
+          "label": "Show a row of products",
+          "default": true
+        },
+        {
+          "key": "products-title",
+          "type": "text",
+          "label": "Products: section heading"
+        },
+        {
+          "key": "products-type",
+          "type": "options",
+          "label": "Products: which products to show",
+          "options": [
+            "newest",
+            "popular",
+            "sale"
+          ],
+          "default": "newest"
+        },
+        {
+          "key": "show-events",
+          "type": "boolean",
+          "label": "Show the upcoming events of the agenda",
+          "default": true
+        },
+        {
+          "key": "events-title",
+          "type": "text",
+          "label": "Events: section heading"
+        },
+        {
+          "key": "show-blog",
+          "type": "boolean",
+          "label": "Show the latest blog posts",
+          "default": true
+        },
+        {
+          "key": "blog-title",
+          "type": "text",
+          "label": "Blog: section heading"
+        },
+        {
+          "key": "show-newsletter",
+          "type": "boolean",
+          "label": "Show the newsletter sign-up form",
+          "default": true
+        },
+        {
+          "key": "newsletter-title",
+          "type": "text",
+          "label": "Newsletter: section heading"
+        },
+        {
+          "key": "show-closing-cta",
+          "type": "boolean",
+          "label": "Show the closing call-to-action",
+          "default": true
+        },
+        {
+          "key": "closing-cta-title",
+          "type": "text",
+          "label": "Closing call-to-action: title"
+        },
+        {
+          "key": "closing-cta-text",
+          "type": "textarea",
+          "label": "Closing call-to-action: supporting text"
+        },
+        {
+          "key": "closing-cta-label",
+          "type": "text",
+          "label": "Closing call-to-action: button text"
+        },
+        {
+          "key": "closing-cta-url",
+          "type": "text",
+          "label": "Closing call-to-action: button URL"
+        }
+      ]
+    },
+    {
       "key": "landing-page",
       "name": "Landing page",
       "fields": [

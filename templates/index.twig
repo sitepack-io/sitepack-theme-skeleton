@@ -1,16 +1,153 @@
 {% extends 'layouts/base.twig' %}
 
+{#
+    Home page: the custom template "index" from theme.json. SitePack puts the home page of a
+    new site on it and fills its fields; on an existing site, pick it under Pages > Home >
+    Template. The texts come from `page`, everything else from the site's own data.
+
+    A section shows when its `show-*` field is on and there is something to show. Do not put
+    `|default` on a `show-*` field: it would turn "off" back into "on".
+#}
 {% block content %}
     {% app_block 'index_before' %}
-    <div class="container-element">
-        <h1>{{ 'general.welcome' | trans({'%site_name%': site.name}) }}</h1>
-        <p>{{ 'general.skeleton_message' | trans }}</p>
-    </div>
 
-    <div class="product-grid">
-        {% for product in collections.frontpage.products %}
-            {% include 'snippets/product-card.twig' with { product: product } %}
-        {% endfor %}
-    </div>
+    <section class="home-hero container-element">
+        <div class="home-hero__content">
+            <h1 class="home-hero__title">{{ page['hero-title']|default('general.welcome'|trans({'%site_name%': site.name})) }}</h1>
+            {% if page['hero-text'] %}
+                <p class="home-hero__text">{{ page['hero-text']|nl2br }}</p>
+            {% endif %}
+            {% if page['hero-cta-label'] and page['hero-cta-url'] %}
+                <a href="{{ page['hero-cta-url']|ensure_link }}" class="btn btn-primary btn-lg">{{ page['hero-cta-label'] }}</a>
+            {% endif %}
+        </div>
+        {% if page['hero-image'] %}
+            <div class="home-hero__image">
+                <img src="{{ page['hero-image'] }}" alt="{{ page['hero-title']|default(site.name) }}" fetchpriority="high">
+            </div>
+        {% endif %}
+    </section>
+
+    {% set usps = sitepack_usps() %}
+    {% if page['show-usps'] and usps|length > 0 %}
+        <section class="home-section container-element">
+            <ul class="home-usps">
+                {% for usp in usps|slice(0, 4) %}
+                    <li class="home-usp">
+                        {% if usp.icon %}<span class="home-usp__icon" aria-hidden="true">{{ sitepack_icon(usp.icon) }}</span>{% endif %}
+                        <strong>{{ usp.title }}</strong>
+                        {% if usp.text %}<span class="home-usp__text">{{ usp.text }}</span>{% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+
+    {% if page['show-intro'] and (page['intro-title'] or page['intro-text']) %}
+        <section class="home-section container-element">
+            {% if page['intro-title'] %}<h2 class="home-section__title">{{ page['intro-title'] }}</h2>{% endif %}
+            {% if page['intro-text'] %}<p class="home-section__text">{{ page['intro-text']|nl2br }}</p>{% endif %}
+        </section>
+    {% endif %}
+
+    {% if storeEnabled and page['show-categories'] %}
+        {% set home_categories = sitepack_categories(4) %}
+        {% if home_categories|length > 0 %}
+            <section class="home-section container-element">
+                <h2 class="home-section__title">{{ page['categories-title']|default('home.categories_title'|trans) }}</h2>
+                <div class="category-sub-categories-grid">
+                    {% for item in home_categories %}
+                        {% include 'snippets/category-card.twig' with { category: {
+                            url: item.slug,
+                            translations: item.translations|default([]),
+                            categoryName: item.name,
+                            label: '',
+                            backgroundImage: item.backgroundImage
+                        } } %}
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+    {% endif %}
+
+    {% if storeEnabled and page['show-products'] %}
+        {% set home_products = sitepack_products(6, page['products-type']|default('newest')) %}
+        {% if home_products|length > 0 %}
+            <section class="home-section container-element">
+                <h2 class="home-section__title">{{ page['products-title']|default('home.products_title'|trans) }}</h2>
+                <div class="product-grid">
+                    {% for product in home_products %}
+                        {% include 'snippets/product-card.twig' with { product: product } %}
+                    {% endfor %}
+                </div>
+                <p><a href="{{ sitepack_product_slug('') }}">{{ 'general.all_products'|trans }}</a></p>
+            </section>
+        {% endif %}
+    {% endif %}
+
+    {% if page['show-events'] %}
+        {% set home_events = sitepack_events(4) %}
+        {% if home_events|length > 0 %}
+            <section class="home-section container-element">
+                <h2 class="home-section__title">{{ page['events-title']|default('home.events_title'|trans) }}</h2>
+                <ul class="home-events">
+                    {% for event in home_events %}
+                        <li class="home-event">
+                            <span class="home-event__date">{{ event.date_formatted }}</span>
+                            {% if event.link %}
+                                <a href="{{ event.link|ensure_link }}">{{ event.title }}</a>
+                            {% else %}
+                                <span>{{ event.title }}</span>
+                            {% endif %}
+                            {% if event.location %}<span class="home-event__location">{{ event.location }}</span>{% endif %}
+                            {{ sitepack_json_ld(event.json_ld) }}
+                        </li>
+                    {% endfor %}
+                </ul>
+            </section>
+        {% endif %}
+    {% endif %}
+
+    {% if page['show-blog'] %}
+        {# sitepack_blogs() items have `title` and `excerpt`; a post on the tag page has `name` and `previewText`. #}
+        {% set home_blogs = sitepack_blogs(3) %}
+        {% if home_blogs|length > 0 %}
+            <section class="home-section container-element">
+                <h2 class="home-section__title">{{ page['blog-title']|default('home.blog_title'|trans) }}</h2>
+                <div class="home-posts">
+                    {% for post in home_blogs %}
+                        <a href="{{ sitepack_blog_slug(post) }}" class="home-post">
+                            {% if post.image %}<img src="{{ post.image }}" alt="" loading="lazy">{% endif %}
+                            <span class="home-post__date">{{ post.date_formatted }}</span>
+                            <strong>{{ post.title }}</strong>
+                            {% if post.excerpt %}<span class="home-post__excerpt">{{ post.excerpt|striptags|slice(0, 140) }}</span>{% endif %}
+                        </a>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+    {% endif %}
+
+    {% if page['show-newsletter'] %}
+        {# Empty when the newsletter is off (Settings > Newsletter). #}
+        {% set newsletter_form = sitepack_newsletter_form() %}
+        {% if newsletter_form %}
+            <section class="home-section container-element">
+                {% if page['newsletter-title'] %}<h2 class="home-section__title">{{ page['newsletter-title'] }}</h2>{% endif %}
+                {{ newsletter_form }}
+            </section>
+        {% endif %}
+    {% endif %}
+
+    {% if page['show-closing-cta'] and page['closing-cta-label'] and page['closing-cta-url'] %}
+        <section class="home-section container-element">
+            <div class="home-closing">
+                {% if page['closing-cta-title'] %}<h2 class="home-section__title">{{ page['closing-cta-title'] }}</h2>{% endif %}
+                {% if page['closing-cta-text'] %}<p class="home-section__text">{{ page['closing-cta-text']|nl2br }}</p>{% endif %}
+                <a href="{{ page['closing-cta-url']|ensure_link }}" class="btn btn-primary btn-lg">{{ page['closing-cta-label'] }}</a>
+            </div>
+        </section>
+    {% endif %}
+
     {% app_block 'index_after' %}
 {% endblock %}
