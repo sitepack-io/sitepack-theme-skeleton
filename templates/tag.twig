@@ -1,17 +1,13 @@
 {% extends 'layouts/base.twig' %}
 
+{# SitePack passes `title` (the tag heading) and `blog_posts`, not a `tag` object. #}
 {% block content %}
     {% app_block 'tag_before' %}
     <div class="container-element">
-        <h1>{{ tag.title }}</h1>
-        {% if tag.description %}
-            <div class="tag-description">
-                {{ tag.description }}
-            </div>
-        {% endif %}
+        <h1>{{ title }}</h1>
 
         <div class="blog-posts">
-            {% for article in tag.blogs %}
+            {% for article in blog_posts %}
                 {% app_block 'tag_article_before' %}
                 {% include 'snippets/blog-card.twig' with { article: article } %}
                 {% app_block 'tag_article_after' %}

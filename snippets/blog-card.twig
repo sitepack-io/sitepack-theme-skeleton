@@ -1,9 +1,11 @@
+{# A post keeps its picture in `image` or, when set in the page settings, in its SEO data. #}
+{% set image = article.image ?: article.seo.mainImage|default('') %}
 <article class="blog-post-summary">
-    <h2><a href="{{ sitepack_blog_slug(article) }}">{{ article.title }}</a></h2>
+    <h2><a href="{{ sitepack_blog_slug(article) }}">{{ article.name }}</a></h2>
     <p class="article-meta">{{ 'general.published_on' | trans({'%date%': article.created | date('M d, Y')}) }}</p>
-    {% if article.image %}
+    {% if image %}
         {% app_block 'blog_article_image_before' %}
-        <img src="{{ article.image }}" alt="{{ article.title }}">
+        <img src="{{ image }}" alt="{{ article.name }}">
         {% app_block 'blog_article_image_after' %}
     {% endif %}
     <div class="article-excerpt">

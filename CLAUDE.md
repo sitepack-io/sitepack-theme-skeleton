@@ -120,7 +120,7 @@ csrf_token                     calculate_text_color        calculate_brightness
 Only getters are reachable on API models: methods starting with `get`, `is` or `has`
 (`site.getSetting('…')`, `settings.getSetting('store_enabled')`). Property access is
 restricted to an explicit list per model. Prefer the documented dotted access
-(`product.name`, `article.title`) — Twig resolves that to the allowed getter.
+(`product.name`, `article.name`) — Twig resolves that to the allowed getter.
 
 `DateTime`/`DateTimeImmutable` expose only `format`, `getTimestamp` and `.timestamp`.
 
@@ -337,7 +337,7 @@ tag, page-aware on translated sites. Do not derive it from `site.locale`, which 
 | `products.twig` | `products`, `sub_categories` |
 | `search.twig` | `keywords`, `results` (each with `type`, `url`, `title`, `description`, `image`, `price`) |
 | `blog.twig` | one blog post as `content` (`.name`, `.image`, `.created`, `.author`, `.tags`); body via `sitepack_content()`. A blog overview is a regular page with a blog element (`page.twig`) |
-| `tag.twig` | `tag.title`, `tag.blogs` |
+| `tag.twig` | `title`, `blog_posts` |
 | `cart.twig` | `cart` (`.totalProducts`, `.totalValue`, `.items`) — render with `sitepack_cart()` |
 | `account.twig` | `customer` (`.firstName`, `.lastName`, `.email`) |
 | `page.twig` | page content via `sitepack_content()` / `sitepack_elements()` |
